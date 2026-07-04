@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lijie Zhou — Transportation Engineering Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --asphalt:#23272B;
+    --concrete:#EEF1EF;
+    --paper:#FFFFFF;
+    --lane-green:#0B7A3E;
+    --lane-green-dark:#085C2F;
+    --mutcd-yellow:#F5C21A;
+    --plan-blue:#2B5C8A;
+    --ink:#2A2E33;
+    --ink-soft:#5A6169;
+    --rule:#D5DAD6;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Barlow',system-ui,sans-serif;
+    background:var(--concrete);
+    color:var(--ink);
+    font-size:17px;
+    line-height:1.6;
+  }
+  a{color:var(--plan-blue)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--mutcd-yellow);outline-offset:2px}
+  .mono{font-family:'IBM Plex Mono',monospace}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  /* ---------- centerline spine ---------- */
+  .corridor{position:relative}
+  .corridor::before{
+    content:"";
+    position:absolute;top:0;bottom:0;left:36px;width:4px;
+    background:repeating-linear-gradient(
+      to bottom,
+      var(--mutcd-yellow) 0 26px,
+      transparent 26px 46px);
+    opacity:.85;
+  }
+  @media(max-width:760px){.corridor::before{left:16px}}
+
+  .station{
+    position:relative;
+    padding:72px 0 72px 96px;
+  }
+  @media(max-width:760px){.station{padding-left:52px}}
+  .station-marker{
+    position:absolute;left:14px;top:78px;
+    background:var(--asphalt);color:var(--paper);
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;
+    padding:5px 9px;border-radius:3px;
+    transform:rotate(-90deg);transform-origin:left top;
+    white-space:nowrap;
+  }
+  @media(max-width:760px){.station-marker{display:none}}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--lane-green);margin-bottom:10px;
+  }
+  h2{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;font-size:clamp(30px,4.5vw,44px);
+    line-height:1.05;text-transform:uppercase;letter-spacing:.01em;
+    color:var(--asphalt);margin-bottom:22px;
+  }
+
+  /* ---------- header / nav ---------- */
+  header{
+    background:var(--asphalt);color:var(--paper);
+    position:sticky;top:0;z-index:50;
+    border-bottom:4px solid var(--lane-green);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;max-width:var(--maxw);margin:0 auto;
+  }
+  .nav .brand{
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;
+    font-size:20px;letter-spacing:.05em;text-transform:uppercase;color:var(--paper);
+    text-decoration:none;
+  }
+  .nav ul{display:flex;gap:22px;list-style:none}
+  .nav ul a{
+    color:var(--paper);text-decoration:none;font-size:15px;font-weight:500;
+    border-bottom:2px solid transparent;padding-bottom:2px;
+  }
+  .nav ul a:hover{border-bottom-color:var(--mutcd-yellow)}
+  @media(max-width:640px){.nav ul{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:var(--asphalt);color:var(--paper);
+    padding:84px 0 92px;position:relative;overflow:hidden;
+  }
+  .hero .wrap{position:relative;z-index:2}
+  .hero-road{
+    position:absolute;right:-60px;top:0;bottom:0;width:46%;
+    opacity:.22;pointer-events:none;
+  }
+  .hero .eyebrow{color:var(--mutcd-yellow)}
+  h1{
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;
+    font-size:clamp(46px,8vw,84px);line-height:.98;
+    text-transform:uppercase;letter-spacing:.005em;
+  }
+  h1 .accent{color:var(--lane-green);-webkit-text-stroke:0}
+  .hero p.lede{
+    max-width:560px;margin-top:22px;font-size:19px;line-height:1.6;color:#C9CFD4;
+  }
+  .hero .cta-row{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;text-decoration:none;font-weight:600;font-size:16px;
+    padding:13px 26px;border-radius:4px;border:2px solid transparent;
+  }
+  .btn-primary{background:var(--lane-green);color:#fff}
+  .btn-primary:hover{background:var(--lane-green-dark)}
+  .btn-ghost{border-color:#4A5157;color:var(--paper)}
+  .btn-ghost:hover{border-color:var(--mutcd-yellow)}
+  .hero-stats{
+    display:flex;gap:0;margin-top:52px;flex-wrap:wrap;
+    border-top:1px solid #3A4046;
+  }
+  .hero-stats div{
+    padding:18px 34px 0 0;margin-right:34px;
+  }
+  .hero-stats .num{
+    font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:700;color:var(--mutcd-yellow);
+  }
+  .hero-stats .lbl{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#9AA2A9}
+
+  /* ---------- project cards ---------- */
+  .proj{
+    background:var(--paper);border:1px solid var(--rule);border-radius:6px;
+    margin-bottom:34px;overflow:hidden;
+    display:grid;grid-template-columns:340px 1fr;
+  }
+  @media(max-width:820px){.proj{grid-template-columns:1fr}}
+  .proj-figure{
+    background:#E4E9E6;border-right:1px solid var(--rule);
+    display:flex;align-items:center;justify-content:center;
+    min-height:230px;position:relative;
+  }
+  @media(max-width:820px){.proj-figure{border-right:none;border-bottom:1px solid var(--rule)}}
+  .proj-figure svg{width:100%;height:100%;position:absolute;inset:0}
+  .swap-note{
+    position:relative;z-index:2;background:rgba(35,39,43,.82);color:#fff;
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.04em;
+    padding:6px 10px;border-radius:3px;margin:10px;text-align:center;
+  }
+  .proj-body{padding:28px 30px 26px}
+  .proj-body h3{
+    font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:27px;
+    text-transform:uppercase;color:var(--asphalt);line-height:1.1;
+  }
+  .proj-meta{
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);
+    margin:6px 0 14px;letter-spacing:.03em;
+  }
+  .proj-body p{color:var(--ink);margin-bottom:14px;font-size:16.5px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{
+    font-size:12.5px;font-weight:600;letter-spacing:.04em;
+    background:var(--concrete);border:1px solid var(--rule);
+    color:var(--ink-soft);padding:4px 10px;border-radius:3px;
+  }
+  .tag.green{background:#E3F2E9;border-color:#BBDCC8;color:var(--lane-green-dark)}
+
+  /* ---------- tools ---------- */
+  .tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:720px){.tool-grid{grid-template-columns:1fr}}
+  .tool{
+    background:var(--paper);border:1px solid var(--rule);border-left:5px solid var(--lane-green);
+    border-radius:6px;padding:24px 26px;
+  }
+  .tool h3{font-family:'Barlow Condensed',sans-serif;font-size:23px;font-weight:600;text-transform:uppercase;margin-bottom:8px}
+  .tool p{font-size:16px;color:var(--ink)}
+  .tool .mono{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:12px}
+
+  /* ---------- research ---------- */
+  .pub{
+    background:var(--paper);border:1px solid var(--rule);border-radius:6px;
+    padding:20px 24px;margin-bottom:14px;
+  }
+  .pub h3{font-size:18px;font-weight:600;color:var(--asphalt)}
+  .pub p{font-size:15px;color:var(--ink-soft);margin-top:4px}
+
+  /* ---------- skills ---------- */
+  .skill-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  @media(max-width:760px){.skill-cols{grid-template-columns:1fr}}
+  .skill-col h3{
+    font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:600;
+    text-transform:uppercase;border-bottom:3px solid var(--mutcd-yellow);
+    padding-bottom:8px;margin-bottom:14px;
+  }
+  .skill-col ul{list-style:none}
+  .skill-col li{
+    padding:7px 0;border-bottom:1px dashed var(--rule);font-size:16px;
+  }
+  .skill-col li:last-child{border-bottom:none}
+
+  /* ---------- contact / footer ---------- */
+  footer{
+    background:var(--asphalt);color:var(--paper);
+    padding:70px 0 46px;margin-top:20px;
+    border-top:6px solid var(--lane-green);
+  }
+  footer h2{color:var(--paper)}
+  footer .eyebrow{color:var(--mutcd-yellow)}
+  .contact-row{display:flex;gap:40px;flex-wrap:wrap;margin-top:24px}
+  .contact-row a{color:var(--paper);text-decoration:none;border-bottom:2px solid var(--lane-green);font-weight:500}
+  .contact-row a:hover{border-bottom-color:var(--mutcd-yellow)}
+  .fineprint{
+    margin-top:56px;padding-top:18px;border-top:1px solid #3A4046;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8A929A;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  }
+
+  /* motion */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top">Lijie Zhou · P.E.-Track</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <svg class="hero-road" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M60 620 C 140 420, 60 260, 200 120 S 380 -40, 420 -60" stroke="#FFFFFF" stroke-width="88" fill="none"/>
+    <path d="M60 620 C 140 420, 60 260, 200 120 S 380 -40, 420 -60" stroke="#23272B" stroke-width="80" fill="none"/>
+    <path d="M60 620 C 140 420, 60 260, 200 120 S 380 -40, 420 -60" stroke="#F5C21A" stroke-width="4" fill="none" stroke-dasharray="26 22"/>
+    <path d="M96 620 C 176 420, 96 260, 236 120" stroke="#0B7A3E" stroke-width="14" fill="none" opacity=".9"/>
+  </svg>
+  <div class="wrap">
+    <p class="eyebrow">Transportation Engineering · Multimodal Design · Data Automation</p>
+    <h1>Streets designed<br>for <span class="accent">people</span>,<br>backed by data.</h1>
+    <p class="lede">I'm Lijie Zhou, a transportation engineering designer in Houston, TX. I take sidewalks, bikeways, and signals from concept through 90% design — and build the Python + GIS tools that make the analysis behind them faster and more rigorous.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#projects">View selected projects</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="num">8 yrs</div><div class="lbl">Engineering + research</div></div>
+      <div><div class="num">50</div><div class="lbl">Intersections modeled, one study</div></div>
+      <div><div class="num">90%</div><div class="lbl">Design plan sets delivered</div></div>
+      <div><div class="num">2</div><div class="lbl">Automation tools built</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="corridor">
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="station" id="projects">
+    <span class="station-marker mono">STA 1+00 · PROJECTS</span>
+    <div class="wrap">
+      <p class="eyebrow reveal">Selected work</p>
+      <h2 class="reveal">Projects along the corridor</h2>
+
+      <article class="proj reveal">
+        <div class="proj-figure" aria-hidden="true">
+          <svg viewBox="0 0 340 240" preserveAspectRatio="xMidYMid slice">
+            <rect width="340" height="240" fill="#E4E9E6"/>
+            <path d="M0 120 H340 M170 0 V240 M60 0 V240 M280 0 V240 M0 60 H340 M0 180 H340" stroke="#C3CCC6" stroke-width="10"/>
+            <path d="M0 120 H340 M170 0 V240" stroke="#F5C21A" stroke-width="2" stroke-dasharray="10 8"/>
+            <circle cx="170" cy="120" r="26" fill="none" stroke="#2B5C8A" stroke-width="3"/>
+            <circle cx="60" cy="60" r="18" fill="none" stroke="#0B7A3E" stroke-width="3"/>
+            <circle cx="280" cy="180" r="18" fill="none" stroke="#0B7A3E" stroke-width="3"/>
+          </svg>
+          <span class="swap-note">REPLACE WITH: scenario map / LOS figure</span>
+        </div>
+        <div class="proj-body">
+          <h3>Rice Village Master Plan</h3>
+          <p class="proj-meta">TEI Planning + Design · Traffic analysis &amp; visualization</p>
+          <p>Evaluated 20+ development and circulation scenarios across roughly 50 intersections. Built Vistro and Synchro models covering trip generation, distribution, and assignment, and contributed to the technical reporting and visualization that helped stakeholders weigh tradeoffs within limited right-of-way.</p>
+          <div class="tags">
+            <span class="tag green">Vistro</span><span class="tag green">Synchro</span>
+            <span class="tag">Scenario analysis</span><span class="tag">Technical reporting</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-figure" aria-hidden="true">
+          <svg viewBox="0 0 340 240" preserveAspectRatio="xMidYMid slice">
+            <rect width="340" height="240" fill="#E4E9E6"/>
+            <path d="M-20 200 Q 90 150 170 170 T 360 120" stroke="#C3CCC6" stroke-width="26" fill="none"/>
+            <path d="M-20 200 Q 90 150 170 170 T 360 120" stroke="#0B7A3E" stroke-width="8" fill="none"/>
+            <path d="M-20 90 Q 120 60 200 80 T 360 40" stroke="#C3CCC6" stroke-width="26" fill="none"/>
+            <path d="M-20 90 Q 120 60 200 80 T 360 40" stroke="#2B5C8A" stroke-width="4" fill="none" stroke-dasharray="8 8"/>
+            <circle cx="80" cy="182" r="7" fill="#F5C21A"/><circle cx="220" cy="165" r="7" fill="#F5C21A"/><circle cx="300" cy="140" r="7" fill="#F5C21A"/>
+          </svg>
+          <span class="swap-note">REPLACE WITH: ArcGIS Pro evaluation map</span>
+        </div>
+        <div class="proj-body">
+          <h3>Precinct 1 Regional Planning</h3>
+          <p class="proj-meta">Corridor · sidewalk &amp; bikeway safety · transit adjustment</p>
+          <p>Contributed to regional planning spanning corridor studies, sidewalk and bikeway safety improvements, and transit adjustment planning. Built an evaluation tool in ArcGIS Pro that automates the analysis and translates results into recommended design improvements — turning weeks of manual screening into a repeatable workflow.</p>
+          <div class="tags">
+            <span class="tag green">ArcGIS Pro</span><span class="tag green">Python</span>
+            <span class="tag">Safety analysis</span><span class="tag">Transit planning</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-figure" aria-hidden="true">
+          <svg viewBox="0 0 340 240" preserveAspectRatio="xMidYMid slice">
+            <rect width="340" height="240" fill="#E4E9E6"/>
+            <rect x="0" y="150" width="340" height="46" fill="#C3CCC6"/>
+            <rect x="0" y="196" width="340" height="14" fill="#0B7A3E"/>
+            <rect x="0" y="120" width="340" height="30" fill="#D9DEDA"/>
+            <path d="M20 120 h30 v-34 h-30 z" fill="#2B5C8A" opacity=".7"/>
+            <path d="M120 120 h30 v-50 h-30 z" fill="#2B5C8A" opacity=".7"/>
+            <path d="M250 120 h30 v-42 h-30 z" fill="#2B5C8A" opacity=".7"/>
+            <path d="M0 173 H340" stroke="#F5C21A" stroke-width="2" stroke-dasharray="12 10"/>
+          </svg>
+          <span class="swap-note">REPLACE WITH: Civil 3D plan / cross-section sheet</span>
+        </div>
+        <div class="proj-body">
+          <h3>Sidewalk &amp; Bikeway Design</h3>
+          <p class="proj-meta">Multiple projects · concept → 60% → 90% design</p>
+          <p>Carried ADA-compliant sidewalk and bikeway projects through design development in Civil 3D, producing complete plan sets: paving, grading, horizontal control, erosion control, and signage plans. Designed bus stops integrated with pedestrian networks and evaluated crossings for safety and accessibility.</p>
+          <div class="tags">
+            <span class="tag green">Civil 3D</span><span class="tag green">MicroStation</span>
+            <span class="tag">ADA compliance</span><span class="tag">Plan production</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-figure" aria-hidden="true">
+          <svg viewBox="0 0 340 240" preserveAspectRatio="xMidYMid slice">
+            <rect width="340" height="240" fill="#E4E9E6"/>
+            <path d="M0 120 H340 M170 0 V240" stroke="#C3CCC6" stroke-width="34"/>
+            <line x1="170" y1="0" x2="170" y2="240" stroke="#F5C21A" stroke-width="2" stroke-dasharray="10 8"/>
+            <g>
+              <rect x="196" y="66" width="12" height="30" rx="3" fill="#23272B"/>
+              <circle cx="202" cy="73" r="4" fill="#D64545"/><circle cx="202" cy="82" r="4" fill="#F5C21A"/><circle cx="202" cy="91" r="4" fill="#0B7A3E"/>
+              <rect x="132" y="146" width="12" height="30" rx="3" fill="#23272B"/>
+              <circle cx="138" cy="153" r="4" fill="#D64545"/><circle cx="138" cy="162" r="4" fill="#F5C21A"/><circle cx="138" cy="171" r="4" fill="#0B7A3E"/>
+            </g>
+          </svg>
+          <span class="swap-note">REPLACE WITH: signal plan sheet</span>
+        </div>
+        <div class="proj-body">
+          <h3>Traffic Signal &amp; Safety Design</h3>
+          <p class="proj-meta">Permanent &amp; temporary signals · MUTCD &amp; local standards</p>
+          <p>Developed permanent and temporary traffic signal plans in compliance with MUTCD guidelines and local standards. Performed crash analysis, sight distance analysis, roundabout analysis in HCS, and traffic sign design to support safer intersections for every mode.</p>
+          <div class="tags">
+            <span class="tag green">MUTCD</span><span class="tag green">HCS</span>
+            <span class="tag">Crash analysis</span><span class="tag">Sight distance</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= TOOLS ================= -->
+  <section class="station" id="tools">
+    <span class="station-marker mono">STA 2+00 · TOOLS</span>
+    <div class="wrap">
+      <p class="eyebrow reveal">Design + code</p>
+      <h2 class="reveal">Automation I've built</h2>
+      <div class="tool-grid">
+        <div class="tool reveal">
+          <h3>GIS-Based Evaluation System</h3>
+          <p>An ArcGIS Pro workflow that automates multi-criteria evaluation for regional planning — screening corridors, sidewalks, and bikeways and surfacing recommended design improvements from the results.</p>
+          <span class="mono">Python · arcpy · ArcGIS Pro</span>
+        </div>
+        <div class="tool reveal">
+          <h3>LOS Extraction Tool</h3>
+          <p>A Python tool that pulls level-of-service results directly from traffic model outputs, eliminating hours of manual transcription and reducing reporting errors across scenario comparisons.</p>
+          <span class="mono">Python · Synchro/Vistro outputs</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESEARCH ================= -->
+  <section class="station" id="research">
+    <span class="station-marker mono">STA 3+00 · RESEARCH</span>
+    <div class="wrap">
+      <p class="eyebrow reveal">Six years of transportation research</p>
+      <h2 class="reveal">Research &amp; publications</h2>
+      <div class="pub reveal">
+        <h3>Bikeshare demand modeling</h3>
+        <p>Applied statistical and machine learning methods in Python and R to model bikeshare demand — [add publication title, venue, year, and link].</p>
+      </div>
+      <div class="pub reveal">
+        <h3>Traffic safety analysis</h3>
+        <p>Large-scale crash data analysis supporting safety countermeasure research — [add publication title, venue, year, and link].</p>
+      </div>
+      <div class="pub reveal">
+        <h3>Infrastructure analysis</h3>
+        <p>Finite element analysis evaluating infrastructure behavior under varying load conditions — [add publication or project details].</p>
+      </div>
+      <p class="reveal" style="color:var(--ink-soft);font-size:15px">Research conducted at Texas Southern University and Prairie View A&amp;M University. Full publication list available on request.</p>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section class="station" id="skills">
+    <span class="station-marker mono">STA 4+00 · SKILLS</span>
+    <div class="wrap">
+      <p class="eyebrow reveal">Toolbox</p>
+      <h2 class="reveal">Skills &amp; software</h2>
+      <div class="skill-cols reveal">
+        <div class="skill-col">
+          <h3>Design</h3>
+          <ul>
+            <li>Civil 3D</li>
+            <li>MicroStation</li>
+            <li>ADA-compliant ped/bike design</li>
+            <li>Signal &amp; signage plans (MUTCD)</li>
+            <li>Grading, paving &amp; erosion control</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <h3>Analysis</h3>
+          <ul>
+            <li>Synchro &amp; Vistro</li>
+            <li>HCS (roundabouts)</li>
+            <li>Traffic impact analysis</li>
+            <li>O-D &amp; corridor studies</li>
+            <li>Crash &amp; sight distance analysis</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <h3>Data</h3>
+          <ul>
+            <li>Python &amp; R</li>
+            <li>ArcGIS Pro / arcpy</li>
+            <li>Machine learning &amp; statistics</li>
+            <li>Workflow automation</li>
+            <li>Data visualization</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<footer id="contact">
+  <div class="wrap">
+    <p class="eyebrow">End of corridor · STA 5+00</p>
+    <h2>Let's design better streets.</h2>
+    <p style="max-width:540px;color:#C9CFD4">I'm seeking engineering designer roles focused on active transportation and multimodal design. If my work fits your team, I'd love to talk.</p>
+    <div class="contact-row">
+      <a href="mailto:your.email@example.com">your.email@example.com</a>
+      <a href="https://www.linkedin.com/in/your-profile">LinkedIn</a>
+      <a href="#" >Resume (PDF)</a>
+    </div>
+    <div class="fineprint">
+      <span>LIJIE ZHOU · TRANSPORTATION ENGINEERING DESIGNER</span>
+      <span>SHEET 1 OF 1 · REV 2026-07</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal (respects prefers-reduced-motion via CSS)
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
